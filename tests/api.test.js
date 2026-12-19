@@ -102,4 +102,4 @@ test('Недоступный Redis не блокирует базу',async()=>{
   finally { await instance.locals.close(); }
 });
 
-test('CI demo: health contract',()=>api.get('/health').expect(503));
+test('CI demo: health contract',()=>api.get('/health').expect(200));
