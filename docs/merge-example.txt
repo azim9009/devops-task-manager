@@ -1,1 +1,1 @@
-Demo: Task Manager
+Demo: Redis cache
