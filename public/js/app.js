@@ -285,3 +285,16 @@ route();
 $('#content').innerHTML='<p role="status">Загружаем задачи…</p>';
 request('/health').then(info=>$('#demo').hidden=!info.demo).catch(()=>{});
 load();
+// Локальная копия доступных пользователю задач для разбора на занятии.
+if (document.querySelector('#profile')) {
+  const button=document.createElement('button');
+  button.className='secondary';
+  button.textContent='Скачать JSON';
+  button.addEventListener('click',()=>{
+    const url=URL.createObjectURL(new Blob([JSON.stringify(tasks,null,2)],{type:'application/json'}));
+    const a=document.createElement('a');
+    a.href=url; a.download='tasks.json'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  document.querySelector('#sidebar').insertBefore(button,document.querySelector('#profile'));
+}
