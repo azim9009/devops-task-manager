@@ -1,0 +1,9 @@
+Auto-merging docs/merge-example.txt
+CONFLICT (content): Merge conflict in docs/merge-example.txt
+Automatic merge failed; fix conflicts and then commit the result.
+UU docs/merge-example.txt
+| <<<<<<< HEAD
+| Demo: SQLite persistence
+| =======
+| Demo: Redis cache
+| >>>>>>> lab/second-copy

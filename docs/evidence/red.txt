@@ -1,0 +1,56 @@
+
+> devops-task-manager@1.0.0 test
+> node --test tests/api.test.js
+
+OK Главная страница HTML (21.5234ms)
+OK Проверка доступности (4.2504ms)
+OK Пустой список (7.1802ms)
+OK Одна задача (14.2464ms)
+OK Создание и поля по умолчанию (3.5157ms)
+OK Редактирование с сохранением даты создания (4.5158ms)
+OK Удаление и повторное чтение (9.6297ms)
+OK Смена статуса и возврат (7.0428ms)
+OK Пустое название (4.3608ms)
+OK Неверный ID (8.8206ms)
+OK Несуществующая задача (3.1964ms)
+OK Ошибочный приоритет (2.6316ms)
+OK Сочетание фильтров и поиска по описанию (8.3855ms)
+OK Статистика исключает завершённые из просроченных (6.9291ms)
+OK Диск: перезапуск и удаление всех примеров (148.0938ms)
+OK Не существует 30 февраля (2.348ms)
+OK Недопустимый статус (4.1032ms)
+OK Некорректный JSON (3.3299ms)
+OK SQL и HTML остаются текстом (3.9759ms)
+OK Демо: другой клиент не читает и не удаляет запись (10.9747ms)
+OK Недоступный Redis не блокирует базу (174.6051ms)
+FAIL CI demo: health contract (2.8591ms)
+* tests 22
+* suites 0
+* pass 21
+* fail 1
+* cancelled 0
+* skipped 0
+* todo 0
+* duration_ms 2627.1279
+
+FAIL failing tests:
+
+test at tests\api.test.js:105:1
+FAIL CI demo: health contract (2.8591ms)
+  Error: expected 503 "Service Unavailable", got 200 "OK"
+      at TestContext.<anonymous> (D:\DevOps-Project\tests\api.test.js:105:56)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7)
+  ----
+      at Test._assertStatus (D:\DevOps-Project\node_modules\supertest\lib\test.js:535:14)
+      at D:\DevOps-Project\node_modules\supertest\lib\test.js:591:13
+      at Test._assertFunction (D:\DevOps-Project\node_modules\supertest\lib\test.js:568:13)
+      at Test.assert (D:\DevOps-Project\node_modules\supertest\lib\test.js:432:23)
+      at localAssert (D:\DevOps-Project\node_modules\supertest\lib\test.js:382:38)
+      at Server.<anonymous> (D:\DevOps-Project\node_modules\supertest\lib\test.js:126:7)
+      at Server.wrapper (node:events:639:12)
+      at Server.emit (node:events:514:20)
+      at emitCloseNT (node:net:2951:8)
+      at process.processTicksAndRejections (node:internal/process/task_queues:89:21)

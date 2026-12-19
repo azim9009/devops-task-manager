@@ -1,0 +1,4 @@
+NAME                          IMAGE                     COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+devops-task-manager-app-1     devops-task-manager-app   "docker-entrypoint.s…"   app       29 seconds ago   Up 27 seconds (healthy)   3000/tcp
+devops-task-manager-nginx-1   nginx:alpine              "/docker-entrypoint.…"   nginx     29 seconds ago   Up 22 seconds (healthy)   127.0.0.1:8080->80/tcp
+devops-task-manager-redis-1   redis:7-alpine            "docker-entrypoint.s…"   redis     29 seconds ago   Up 28 seconds (healthy)   6379/tcp
