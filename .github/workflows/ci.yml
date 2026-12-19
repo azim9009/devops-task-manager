@@ -25,7 +25,7 @@ jobs:
       - name: Проверить готовность контейнера
         run: |
           docker run -d --name tm-ci -p 127.0.0.1:3000:3000 task-manager:ci
-          curl --retry 10 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:3000/health
+          curl --retry 10 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:3000/health
           curl -fsS http://127.0.0.1:3000/ | grep 'Task Manager'
           curl -fsS http://127.0.0.1:3000/api/tasks | jq -e 'length == 14'
       - name: Остановить временный контейнер
