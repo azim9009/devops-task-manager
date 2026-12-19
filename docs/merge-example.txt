@@ -1,1 +1,1 @@
-Demo: SQLite persistence
+Demo: SQLite persistence and Redis cache
