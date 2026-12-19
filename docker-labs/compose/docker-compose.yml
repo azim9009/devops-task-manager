@@ -1,0 +1,6 @@
+name: tm-lab-compose
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:8082:80"

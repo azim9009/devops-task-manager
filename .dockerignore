@@ -1,0 +1,9 @@
+*
+!package*.json
+!index.js
+!src/
+!scripts/
+!scripts/build.js
+!public/
+scripts/*
+!scripts/build.js
