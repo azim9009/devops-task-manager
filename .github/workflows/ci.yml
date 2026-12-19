@@ -1,0 +1,68 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      # Ошибка любого шага блокирует зависимое задание deploy.
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:ui
+      - run: docker compose config -q
+      - run: docker build -t task-manager:ci .
+      - name: Проверить готовность контейнера
+        run: |
+          docker run -d --name tm-ci -p 127.0.0.1:3000:3000 task-manager:ci
+          curl --retry 10 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:3000/health
+          curl -fsS http://127.0.0.1:3000/ | grep 'Task Manager'
+          curl -fsS http://127.0.0.1:3000/api/tasks | jq -e 'length == 14'
+      - name: Остановить временный контейнер
+        if: always()
+        run: docker rm -f tm-ci || true
+  # До подключения Render задача пропускается. Из PR публикаций нет.
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.RENDER_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: render-main
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Отправить проверенный коммит и дождаться обновления
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          SITE: ${{ vars.RENDER_URL }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -n "$HOOK" && test -n "$SITE" || exit 1
+          # Старый запуск после более нового push не должен откатить сайт.
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$latest" != "$GITHUB_SHA" ]; then exit 0; fi
+          curl -fsS -X POST "${HOOK}&ref=${GITHUB_SHA}" -o /dev/null
+          for attempt in {1..50}; do
+            if curl --max-time 6 -fsS "$SITE/health" | jq -e --arg sha "$GITHUB_SHA" '.revision == $sha and .demo == true'; then
+              node scripts/smoke.js "$SITE"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
