@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task Manager — Мои задачи</title>
+<link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/app.js" type="module"></script>
+</head>
+<body>
+<button id="shade" hidden aria-label="Закрыть меню"></button>
+<aside id="sidebar">
+  <a href="#home" class="brand"><img alt="" width="38" src="/assets/logo.svg">Task Manager</a>
+  <nav id="nav" aria-label="Навигация"></nav>
+  <button id="profile" data-go="settings"><span class="avatar"></span><span id="username"></span><i data-icon="chevron-right"></i></button>
+</aside>
+<header>
+  <button class="icon mobile" id="menu" aria-label="Меню"><i data-icon="menu"></i></button>
+  <label class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="Поиск задач..." aria-label="Поиск задач"><kbd>/</kbd></label>
+  <button class="icon" id="theme" aria-label="Сменить тему"></button>
+  <button class="primary" id="add" aria-label="Добавить задачу"><i data-icon="plus"></i><span>Добавить задачу</span></button>
+</header>
+<main><div id="demo" hidden>Демонстрация • Список временный и доступен в этом браузере. Используйте только учебные данные.</div>
+<div id="error" role="alert" hidden></div>
+<div id="content"><p role="status">Загружаем задачи…</p></div></main>
+<dialog id="modal" aria-labelledby="caption"></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
