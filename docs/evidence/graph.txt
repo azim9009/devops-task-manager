@@ -1,34 +1,36 @@
-* 238847b (feature/export-json) feat: download tasks as JSON from the sidebar
-| * f6934aa (lab/ci-error) test: match health contract to HTTP 200
-| * 59f030c test: demonstrate an incorrect health expectation on isolated branch
+* d7be8b9 (HEAD -> main) docs: add Russian lab reports, screenshots, verification logs and defense PDFs
+| * f53d4ac (feature/export-json) feat: download tasks as JSON from the sidebar
 |/
-* f7836e4 (HEAD -> main) ci: retry health probe during container startup
-*   2dd2d8d merge: resolve demo conflict by showing persistence and caching
+| * 241dfc4 (lab/ci-error) test: match health contract to HTTP 200
+| * 7f273ad test: demonstrate an incorrect health expectation on isolated branch
+|/
+* 2370db4 ci: retry health probe during container startup
+*   55c0c52 merge: resolve demo conflict by showing persistence and caching
 |\
-| * 6f0cc9f (lab/second-copy) docs: propose a cache demo from the second copy
-* | ac818f7 docs: propose persistence test for the demonstration
+| * afb9330 (lab/second-copy) docs: propose a cache demo from the second copy
+* | 43bd230 docs: propose persistence test for the demonstration
 |/
-* 35b2994 docs: set the initial lab demonstration topic
-*   6ddb633 merge: build and release workflow
+* 12630c8 docs: set the initial lab demonstration topic
+*   72c7007 merge: build and release workflow
 |\
-| * d54972e (feature/cicd) ci: gate Render deploy on tests, image and SHA validation
+| * 7740087 (feature/cicd) ci: gate Render deploy on tests, image and SHA validation
 |/
-*   c775c52 merge: Docker services and labs
+*   cd27c16 merge: Docker services and labs
 |\
-| * 2072a0b (feature/docker) feat: package Task Manager with Nginx, Redis and Docker labs
+| * 7de24b2 (feature/docker) feat: package Task Manager with Nginx, Redis and Docker labs
 |/
-*   b17d130 merge: automated checks and asset build
+*   959dae4 merge: automated checks and asset build
 |\
-| * 9abf9d0 (feature/testing) test: cover API, persistence and responsive browser flows with production build
+| * d25018d (feature/testing) test: cover API, persistence and responsive browser flows with production build
 |/
-*   081cb64 merge: dashboard and task management
+*   415dc59 merge: dashboard and task management
 |\
-| * d9201f6 (feature/frontend) feat: build responsive Russian dashboard, task forms and preferences
+| * 26c22ed (feature/frontend) feat: build responsive Russian dashboard, task forms and preferences
 |/
-*   d0d7c3e merge: integrate REST API
+*   81297b4 merge: integrate REST API
 |\
-| * deb3b19 (feature/backend) feat: persist validated tasks in SQLite or PostgreSQL with optional Redis
+| * cf72c69 (feature/backend) feat: persist validated tasks in SQLite or PostgreSQL with optional Redis
 |/
-* 9cd8f20 docs: explain local startup on Windows
-* 323de29 config: document local environment
-* a62f50c docs:init-task-manager
+* ded3858 docs: explain local startup on Windows
+* b906ff8 config: document local environment
+* 5c2a3ab docs:init-task-manager

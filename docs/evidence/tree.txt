@@ -27,6 +27,7 @@ docs/14-assignment-checklist.md
 docs/15-commands.md
 docs/16-report.md
 docs/17-ci-error-demo.md
+docs/18-publication.md
 docs/evidence/before.txt
 docs/evidence/conflict.txt
 docs/evidence/dark.png

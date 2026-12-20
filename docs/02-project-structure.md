@@ -13,5 +13,5 @@
 - Dockerfile описывает образ. docker-compose.yml объединяет сервисы. nginx/nginx.conf задаёт обратное проксирование.
 - docker-labs/python содержит программу, Dockerfile и README. docker-labs/compose содержит первый Compose.
 - .github/workflows/ci.yml включает проверку и зависимую публикацию. render.yaml описывает бесплатный веб-сервис.
-- docs содержит 17 глав, merge-example.txt для конфликта, evidence с доказательствами и pdf с печатными материалами.
+- docs содержит 18 глав, merge-example.txt для конфликта, evidence с доказательствами и pdf с печатными материалами.
 - data, dist, test-results, node_modules, .cache и .tmp создаются локально и не входят в Git.

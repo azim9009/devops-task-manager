@@ -52,8 +52,8 @@ git status -sb
 git branch -v
 git remote -v
 git log --oneline --graph --all --decorate
-git show --stat d0d7c3e
-git show --cc 2dd2d8d
+git show --stat 81297b4
+git show --cc 55c0c52
 git diff
 git diff --staged
 git diff main...feature/export-json
@@ -83,9 +83,12 @@ docker compose -f docker-labs/compose/docker-compose.yml down
 
 ## 05  После подключения внешних сервисов
 
-Команды отправки требуют разрешения. Проверьте origin и содержимое коммитов перед публикацией. В Git Bash и Linux используйте npm и curl без расширения.
+Отправку выполняйте только из копии с noreply. Перед push проверьте аккаунт, origin и адреса в истории. Подключение origin описано в главе 03.
 
 ```
+Set-Location D:\DevOps-Project-Publish
+git remote -v
+git log -1 --format="%h %an %ae"
 git push -u origin main
 git push -u origin feature/export-json
 git fetch origin

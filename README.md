@@ -35,9 +35,11 @@ npm.cmd run build
 npm.cmd run test:ui
 ```
 
-Последняя команда требует Chrome и готовой папки dist. GitHub и Render не подключены. Рабочий процесс подготовлен, публичных ссылок пока нет.
+Последняя команда требует Chrome и готовой папки dist. Публикационная копия прошла локальные проверки. Авторизация GitHub и Render ещё не подтверждена. Рабочий процесс подготовлен, публичных ссылок пока нет.
 
 ## Материалы
+
+[Подготовка публикации и сопоставление 22 коммитов](docs/18-publication.md).
 
 - [Структура и навигация](docs/02-project-structure.md) · [Установка](docs/01-installation.md) · [Команды](docs/15-commands.md)
 - [Git](docs/03-git.md) · [Docker](docs/04-docker.md) · [CI/CD](docs/05-cicd.md) · [Render](docs/11-render.md)
