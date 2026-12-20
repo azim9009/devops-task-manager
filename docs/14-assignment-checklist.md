@@ -1,6 +1,6 @@
 # Таблица выполнения 38 заданий
 
-Проверено 36 из 38. Остаются CI/CD 12 и 13. Git 15–17 выполнены через локальную вторую копию. GitHub и [удалённые запуски](evidence/github-actions.md) проверены. Для Render ожидается выбор нужного аккаунта. [Проверка копии для GitHub](18-publication.md).
+Проверено 38 из 38. Git — 18, Docker — 7, CI/CD — 13. Для Git 15–17 использована вторая локальная копия. [Сайт](https://devops-task-manager-t09j.onrender.com) · [Проверки и выпуск](evidence/github-actions.md) · [История и защита данных](18-publication.md).
 
 | № | Раздел | Требование | Реализация | Где | Команда или действие | Показ | Подтверждение | Статус |
 |---|---|---|---|---|---|---|---|---|
@@ -40,5 +40,5 @@
 | 9 | CI/CD | Анализ CI | Изменён README, все шаги разобраны | docs/evidence/github-actions.md | `git show d347bb5` | Показать время и статус шагов | [запуск №6](https://github.com/azim9009/devops-task-manager/actions/runs/50598530605) · verify 48 с | Выполнено и проверено |
 | 10 | CI/CD | Обработка ошибок | Ожидание 503 исправлено на 200 | lab/ci-error | `git log -2 lab/ci-error` | Сравнить npm test | [запуск №2](https://github.com/azim9009/devops-task-manager/actions/runs/50598296037) и [запуск №5](https://github.com/azim9009/devops-task-manager/actions/runs/50598472146) | Выполнено и проверено |
 | 11 | CI/CD | Подготовка | Переменные, сборка, production и тест деморежима на 3101 | render.yaml, .env.example | `node scripts/smoke.js http://127.0.0.1:3101` | Показать настройки и результаты проверки | HTML и все маршруты проверены локально | Выполнено и проверено |
-| 12 | CI/CD | Render | Подготовлен бесплатный Web Service, деморежим | render.yaml | `npm ci --include=dev && npm run build` | После подключения открыть URL и /health | Сервиса и ссылки нет | Требуется авторизация |
-| 13 | CI/CD | Полный цикл | После verify предусмотрены hook, проверка SHA и smoke | .github/workflows/ci.yml | `git push origin main` | Сравнить revision с коммитом | Облачная цепочка не запускалась | Реализовано, требуется проверка |
+| 12 | CI/CD | Render | Запущен Web Service на Free | render.yaml | `node scripts/smoke.js https://devops-task-manager-t09j.onrender.com` | Открыть [сайт](https://devops-task-manager-t09j.onrender.com) и [/health](https://devops-task-manager-t09j.onrender.com/health) | HTML и все маршруты API проверены | Выполнено и проверено |
+| 13 | CI/CD | Полный цикл | После verify выполнен deploy через Deploy Hook | .github/workflows/ci.yml | `git push origin main` | Открыть [запуск №9](https://github.com/azim9009/devops-task-manager/actions/runs/50606676246) и сравнить SHA | b1e8d91 → 2d27760, новый HTML, smoke прошёл | Выполнено и проверено |

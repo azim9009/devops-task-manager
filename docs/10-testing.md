@@ -37,3 +37,21 @@
 ## Повторная проверка 20 декабря 2026 года
 
 На чистой копии с noreply прошли npm ci, ESLint, 21 из 21 теста, сборка, сценарий Chrome и проверка конфигурации Compose. После запуска Docker Desktop собран образ task-manager:publish-check. Проверка HTML и всех методов scripts/smoke.js прошла на отдельном порту 3104. Локальный curl Windows не поддерживает --retry-all-errors, доступность проверена повторным запросом после запуска. Workflow рассчитан на Ubuntu.
+
+## Публичный сервис Render
+
+На [сайте](https://devops-task-manager-t09j.onrender.com) проверены исходная версия b1e8d91 и автоматическое обновление 2d27760. Для каждой проверки scripts/smoke.js создал отдельную сессию. Ни одна пользовательская задача не использовалась.
+
+| Запрос | Проверенный результат |
+|---|---|
+| GET /health и GET / | 200, режим demo, страница Task Manager |
+| GET /api/tasks | 200, список и cookie сессии |
+| POST /api/tasks | 201, создан тестовый объект |
+| GET /api/tasks/:id | 200, совпадает название |
+| PUT /api/tasks/:id | 200, название изменено |
+| PATCH /api/tasks/:id/status | 200, статус «Выполнено» |
+| GET /api/statistics | 200, число задач увеличилось на одну |
+| DELETE /api/tasks/:id | 204, тестовая задача удалена |
+| GET удалённой задачи | 404 |
+
+[Хронология релиза](evidence/github-actions.md) · [Повторная проверка](15-commands.md)

@@ -1,8 +1,12 @@
 # Task Manager
 
+**[Открыть Task Manager](https://devops-task-manager-t09j.onrender.com)** · [Проверить версию](https://devops-task-manager-t09j.onrender.com/health) · [Публикация после CI](https://github.com/azim9009/devops-task-manager/actions/runs/50606676246) · [Все 38 заданий](docs/14-assignment-checklist.md)
+
+Демоверсия разделяет списки по браузерам. После простоя первый запрос может занять около минуты. Хранилище временное, используйте только учебные данные.
+
 [![CI](https://github.com/azim9009/devops-task-manager/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/azim9009/devops-task-manager/actions/workflows/ci.yml) · [Репозиторий](https://github.com/azim9009/devops-task-manager) · [Экспорт JSON, PR №1](https://github.com/azim9009/devops-task-manager/pull/1)
 
-Учебный проект **devops-task-manager** объединяет управление задачами, практику Git, контейнеризацию и подготовку к непрерывной поставке. Интерфейс на русском языке. Node.js и Express обслуживают страницу и JSON API. Для локальных данных используется SQLite, опционально доступны Redis и PostgreSQL.
+Учебный проект **devops-task-manager** объединяет управление задачами, практику Git, контейнеризацию и автоматическую публикацию на Render. Интерфейс на русском языке. Node.js и Express обслуживают страницу и JSON API. Для локальных данных используется SQLite, опционально доступны Redis и PostgreSQL.
 
 ![Главная страница](docs/evidence/home.png)
 

@@ -11,6 +11,8 @@
 | [№5](https://github.com/azim9009/devops-task-manager/actions/runs/50598472146) | lab/ci-error | 241dfc4 | push | success |
 | [№6](https://github.com/azim9009/devops-task-manager/actions/runs/50598530605) | main | d347bb5 | push | success |
 | [№7](https://github.com/azim9009/devops-task-manager/actions/runs/50598692717) | main | 4b0237e | push | success |
+| [№8](https://github.com/azim9009/devops-task-manager/actions/runs/50599010098) | main | b1e8d91 | push | success |
+| [№9](https://github.com/azim9009/devops-task-manager/actions/runs/50606676246) | main | 2d27760 | push | success |
 
 ## Разбор запуска №6
 
@@ -50,3 +52,23 @@ Process completed with exit code 1.
 ~~~
 
 Задание deploy пропущено. В [повторном запуске №5](https://github.com/azim9009/devops-task-manager/actions/runs/50598472146/job/156127805957) прошли тесты, сборка и проверка контейнера. Ветка lab/ci-error не сливалась с main.
+
+## Публикация и проверка обновления
+
+20 декабря 2026 года. Время указано в UTC. [Сайт](https://devops-task-manager-t09j.onrender.com) · [Состояние и текущая версия](https://devops-task-manager-t09j.onrender.com/health) · [Изменение страницы](https://github.com/azim9009/devops-task-manager/commit/2d277605d114881bc45289dc70e97a980f327ec3)
+
+Первый выпуск выполнен при создании сервиса после [проверки №8](https://github.com/azim9009/devops-task-manager/actions/runs/50599010098). Страница открылась в браузере с 14 задачами. Сервер вернул status=ok, demo=true и revision=b1e8d9162d8b52e0976c16980a26fac58eebefce. В HTML ещё не было метатега description.
+
+В public/index.html добавлено описание страницы. После push в main сработал [запуск №9](https://github.com/azim9009/devops-task-manager/actions/runs/50606676246). В журнале Render указан источник deploy_hook. Второй ручной запуск не выполнялся.
+
+| Время | Событие | Результат |
+|---|---|---|
+| 09:18:24 | GitHub принял запуск для main | 2d27760 |
+| 09:18:31–09:19:11 | [Проверка кода и контейнера](https://github.com/azim9009/devops-task-manager/actions/runs/50606676246/job/156153448623) | verify, success |
+| 09:19:18 | [Публикация](https://github.com/azim9009/devops-task-manager/actions/runs/50606676246/job/156153687564) | deploy запущен после verify |
+| 09:19:22–09:19:49 | Render собрал и запустил приложение | deploy_hook, live |
+| 09:19:57 | GitHub Actions сверил версию и проверил приложение | deploy, success |
+
+После обновления HTTP 200 на /health вернул revision=2d277605d114881bc45289dc70e97a980f327ec3. Сравнение двух ответов GET / показало одну добавленную строку с описанием страницы. Повторный запуск scripts/smoke.js с компьютера прошёл. Перечень запросов приведён в [главе 10](../10-testing.md).
+
+Для повторной проверки сравните revision с SHA последнего успешного выпуска main. Следующие изменения документации тоже запускают workflow, поэтому текущий SHA может быть новее примера №9.

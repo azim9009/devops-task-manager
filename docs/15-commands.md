@@ -96,4 +96,22 @@ git fetch origin
 git pull --ff-only origin main
 ```
 
-Репозиторий — https://github.com/azim9009/devops-task-manager. В Actions сравните №2 и №5. В Pull requests откройте №1. Для запуска демопроверки укажите реальный публичный URL после имени scripts/smoke.js. Подробности настройки и секретов в главе 11.
+Репозиторий — https://github.com/azim9009/devops-task-manager. В Actions сравните №2 и №5. В Pull requests откройте №1.
+
+## 06  Проверка сайта на Render
+
+Из папки проекта в PowerShell проверьте состояние сайта. При первом обращении после простоя дождитесь пробуждения сервиса.
+
+```
+$site = 'https://devops-task-manager-t09j.onrender.com'
+$health = Invoke-RestMethod "$site/health" -TimeoutSec 120
+$health
+$repo = 'https://github.com/azim9009/devops-task-manager.git'
+$head = (git ls-remote $repo refs/heads/main).Split()[0]
+$health.revision -eq $head
+node scripts/smoke.js $site
+```
+
+После успешной публикации сравнение возвращает True. Проверка smoke должна подтвердить HTML и все маршруты. Если получено False, откройте Actions и проверьте, завершился ли последний запуск deploy для main.
+
+В запуске №9 код прошёл verify раньше, чем начался deploy. В /health вместо b1e8d91 появился 2d27760. Номер текущей версии меняется при каждом новом выпуске. На защите откройте последний успешный запуск и сравните полные SHA.
