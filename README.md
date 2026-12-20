@@ -1,5 +1,7 @@
 # Task Manager
 
+[![CI](https://github.com/azim9009/devops-task-manager/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/azim9009/devops-task-manager/actions/workflows/ci.yml) · [Репозиторий](https://github.com/azim9009/devops-task-manager) · [Экспорт JSON, PR №1](https://github.com/azim9009/devops-task-manager/pull/1)
+
 Учебный проект **devops-task-manager** объединяет управление задачами, практику Git, контейнеризацию и подготовку к непрерывной поставке. Интерфейс на русском языке. Node.js и Express обслуживают страницу и JSON API. Для локальных данных используется SQLite, опционально доступны Redis и PostgreSQL.
 
 ![Главная страница](docs/evidence/home.png)
@@ -35,7 +37,7 @@ npm.cmd run build
 npm.cmd run test:ui
 ```
 
-Последняя команда требует Chrome и готовой папки dist. Публикационная копия прошла локальные проверки. Авторизация GitHub и Render ещё не подтверждена. Рабочий процесс подготовлен, публичных ссылок пока нет.
+Последняя команда требует Chrome и готовой папки dist. Исходный код опубликован на GitHub. [Проверка main](https://github.com/azim9009/devops-task-manager/actions/runs/50598281203) и [проверка PR №1](https://github.com/azim9009/devops-task-manager/actions/runs/50598396770) прошли успешно. Статус развёртывания указан в [таблице заданий](docs/14-assignment-checklist.md).
 
 ## Материалы
 
