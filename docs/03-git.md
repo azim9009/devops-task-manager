@@ -82,35 +82,35 @@
 
 ## 11. Создание GitHub
 
-Выбрано имя azim9009/devops-task-manager, подключений нет. Расположение — GitHub и .git/config.
+Создан публичный репозиторий, подключён origin. GitHub и Publish/.git/config.
 
 `git remote -v`
 
-После разрешения создать пустой репозиторий. Связь отсутствует. **Требуется авторизация**.
+Сверить владельца и адрес. [Репозиторий](https://github.com/azim9009/devops-task-manager). **Выполнено и проверено**.
 
 ## 12. Публикация
 
-Подготовлена main, push в интернет не выполнялся. Расположение — Будущий origin.
+Отправлена main с адресом noreply. origin/main.
 
 `git push -u origin main`
 
-Проверить файлы на GitHub. Публичной ссылки нет. **Требуется авторизация**.
+Сравнить SHA. [Первый push 62543c6](https://github.com/azim9009/devops-task-manager/commit/62543c6). **Выполнено и проверено**.
 
 ## 13. Клонирование с GitHub
 
-Сделан локальный клон, опубликованного пока нет. Расположение — D:\DevOps-Project-Clone (план).
+Клон GitHub проверен через fsck и ls-files. D:\DevOps-Project-Clone.
 
-`git clone URL D:\DevOps-Project-Clone`
+`git clone https://github.com/azim9009/devops-task-manager.git D:\DevOps-Project-Clone`
 
-Показать remote и log клона. Локальная копия не засчитана как GitHub. **Требуется авторизация**.
+Показать README, src, Dockerfile и PDF. HEAD 62543c6 совпал с GitHub. **Выполнено и проверено**.
 
 ## 14. Синхронизация с GitHub
 
-Есть изменения и коммиты для отправки. Расположение — main.
+Ссылки и значок CI добавлены в README. main и клон.
 
 `git push origin main`
 
-Сравнить SHA на сайте и локально. Внешнего push нет. **Требуется авторизация**.
+Сравнить git rev-parse HEAD и git ls-remote origin main. [Синхронизация d347bb5](https://github.com/azim9009/devops-task-manager/commit/d347bb5). **Выполнено и проверено**.
 
 ## 15. Получение изменений
 
@@ -138,11 +138,11 @@
 
 ## 18. Pull Request
 
-В отдельной ветке добавлена выгрузка JSON, слияния нет. Расположение — feature/export-json.
+Открыт черновик выгрузки JSON в main. feature/export-json.
 
 `git diff main...feature/export-json`
 
-После публикации открыть PR в main. f53d4ac, ссылки на PR нет. **Требуется авторизация**.
+Открыть Files changed и Checks. [PR №1](https://github.com/azim9009/devops-task-manager/pull/1). **Выполнено и проверено**.
 
 ## Как читать доказательства
 
@@ -154,18 +154,10 @@
 
 В корне проекта выполнено `git clone --no-hardlinks -o shared . D:\DevOps-Project-Lab`. В копии создана ветка lab/second-copy, предложение о Redis отправлено командой `git push shared lab/second-copy`. В основной папке та же строка изменена на SQLite. При `git merge lab/second-copy` появились [маркеры конфликта](evidence/conflict.txt). Маркеры убраны, в строке оставлены обе темы. После git add и git commit обе истории сохранены. В копии выполнены git switch main, git fetch shared, git status -sb, git pull --ff-only shared main. Fetch обновил ссылки без изменения файлов. Pull передвинул локальную ветку до 55c0c52. Это симуляция двух рабочих мест одного студента.
 
-### Публикация после входа на GitHub
+### Проверка удалённой синхронизации
 
-Создать пустой репозиторий azim9009/devops-task-manager с согласованной видимостью. Проверить git remote -v и адрес автора в истории. Не заменять имеющиеся подключения. При пустом списке подключений выполнять только в D:\DevOps-Project-Publish. В этой папке проверены адреса noreply для всей истории. См. [таблицу версий](18-publication.md).
+Публикация выполнена из D:\DevOps-Project-Publish. Перед отправкой сверены все 22 пары деревьев и адреса noreply. Идентификаторы для GitHub приведены в [таблице](18-publication.md). В основной папке сохранилась исходная история. Удалённые команды выполняются из публикационной копии или клона.
 
-```powershell
-Set-Location D:\DevOps-Project-Publish
-git remote add origin https://github.com/azim9009/devops-task-manager.git
-git push -u origin main
-git clone https://github.com/azim9009/devops-task-manager.git D:\DevOps-Project-Clone
-git -C D:\DevOps-Project-Clone status
-git -C D:\DevOps-Project-Clone log -3 --oneline
-git push -u origin feature/export-json
-```
+После первого push команда git ls-remote origin refs/heads/main вернула 62543c6. Отдельный клон на D получил тот же SHA. В README добавлены ссылки на подтверждённые проверки. После отправки d347bb5 во второй папке git fetch origin показал обновление origin/main. Команда git status -sb вернула behind 1. Только после git pull --ff-only origin main рабочая ветка перешла на d347bb5. Проверена идентичность с удалённой main.
 
-Это адрес назначения, его существование не подтверждено. В GitHub выбрать Compare & pull request, base main, compare feature/export-json. Описать скачивание файла и проверку JSON, открыть черновик, сохранить его URL. Для задания 14 после первой публикации записать проверенную ссылку в README, сделать отдельный коммит и push. Во внешнем клоне выполнить git fetch origin и git pull --ff-only origin main. Проверить обе копии. Не отправлять все учебные ветки сразу.
+[Черновик PR №1](https://github.com/azim9009/devops-task-manager/pull/1) содержит коммит f53d4ac, 13 добавленных строк в public/js/app.js. Изменение оставлено для проверки, без слияния. Ошибочная версия в lab/ci-error не затронула main.

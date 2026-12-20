@@ -1,6 +1,6 @@
 # Таблица выполнения 38 заданий
 
-Проверено 27 из 38. Остаётся 11. Git 15–17 выполнены через локальную вторую копию. Публикация разрешена. Ожидается авторизация. [Проверка копии для GitHub](18-publication.md).
+Проверено 36 из 38. Остаются CI/CD 12 и 13. Git 15–17 выполнены через локальную вторую копию. GitHub и [удалённые запуски](evidence/github-actions.md) проверены. Для Render ожидается выбор нужного аккаунта. [Проверка копии для GitHub](18-publication.md).
 
 | № | Раздел | Требование | Реализация | Где | Команда или действие | Показ | Подтверждение | Статус |
 |---|---|---|---|---|---|---|---|---|
@@ -14,14 +14,14 @@
 | 8 | Git | Переключение | Проверено отсутствие src/app.js в main перед слиянием | main и feature/backend | `git diff --name-status ded3858 cf72c69` | Найти добавленный файл | Backend absent on main | Выполнено и проверено |
 | 9 | Git | Слияние | Реальные merge-коммиты с двумя родителями | main | `git show --stat 81297b4` | Показать появление маршрутов | 81297b4 | Выполнено и проверено |
 | 10 | Git | Граф истории | Сохранён снимок графа до сдачи документов | docs/evidence/graph.txt | `git log --oneline --graph --all --decorate` | Найти разветвление и слияние | Граф содержит пять feature-слияний | Выполнено и проверено |
-| 11 | Git | Создание GitHub | Выбрано имя azim9009/devops-task-manager, подключений нет | GitHub и .git/config | `git remote -v` | После входа создать пустой репозиторий | Связь отсутствует | Требуется авторизация |
-| 12 | Git | Публикация | Подготовлена main с noreply, отправки нет | Будущий origin | `git push -u origin main` | Проверить файлы на GitHub | Публичной ссылки нет | Требуется авторизация |
-| 13 | Git | Клонирование с GitHub | Сделан локальный клон, опубликованного пока нет | D:\DevOps-Project-Clone (план) | `git clone URL D:\DevOps-Project-Clone` | Показать remote и log клона | Локальная копия не засчитана как GitHub | Требуется авторизация |
-| 14 | Git | Синхронизация с GitHub | Есть изменения и коммиты для отправки | main | `git push origin main` | Сравнить SHA на сайте и локально | Внешнего push нет | Требуется авторизация |
+| 11 | Git | Создание GitHub | Создан публичный репозиторий, подключён origin | GitHub и Publish/.git/config | `git remote -v` | Сверить владельца и адрес | [Репозиторий](https://github.com/azim9009/devops-task-manager) | Выполнено и проверено |
+| 12 | Git | Публикация | Отправлена main с адресом noreply | origin/main | `git push -u origin main` | Сравнить SHA | [Первый push 62543c6](https://github.com/azim9009/devops-task-manager/commit/62543c6) | Выполнено и проверено |
+| 13 | Git | Клонирование с GitHub | Клон GitHub проверен через fsck и ls-files | D:\DevOps-Project-Clone | `git clone https://github.com/azim9009/devops-task-manager.git D:\DevOps-Project-Clone` | Показать README, src, Dockerfile и PDF | HEAD 62543c6 совпал с GitHub | Выполнено и проверено |
+| 14 | Git | Синхронизация с GitHub | Ссылки и значок CI добавлены в README | main и клон | `git push origin main` | Сравнить git rev-parse HEAD и git ls-remote origin main | [Синхронизация d347bb5](https://github.com/azim9009/devops-task-manager/commit/d347bb5) | Выполнено и проверено |
 | 15 | Git | Получение изменений | Во второй копии fetch обновил shared/main, pull переместил локальную main | D:\DevOps-Project-Lab | `git fetch shared / git pull --ff-only shared main` | Показать состояние до pull и после | behind 3, затем 55c0c52 | Выполнено и проверено |
 | 16 | Git | Совместная работа | Две локальные копии одного проекта, один автор, обмен через shared | lab/second-copy и main | `git log --graph --all --oneline` | Сравнить предложения обеих копий | afb9330 и 43bd230, общий итог 55c0c52 | Выполнено и проверено |
 | 17 | Git | Конфликт | Оба предложения объединены в одной строке | docs/merge-example.txt | `git show --cc 55c0c52` | Сравнить с evidence/conflict.txt | UU и отдельный коммит 55c0c52 | Выполнено и проверено |
-| 18 | Git | Pull Request | В отдельной ветке добавлена выгрузка JSON, слияния нет | feature/export-json | `git diff main...feature/export-json` | После публикации открыть PR в main | f53d4ac, ссылки на PR нет | Требуется авторизация |
+| 18 | Git | Pull Request | Открыт черновик выгрузки JSON в main | feature/export-json | `git diff main...feature/export-json` | Открыть Files changed и Checks | [PR №1](https://github.com/azim9009/devops-task-manager/pull/1) | Выполнено и проверено |
 | 1 | Docker | Образы | Загружен, показан и удалён новый учебный тег | Ubuntu 24.04 | `docker pull ubuntu:24.04 / docker image ls / docker image rm ubuntu:24.04` | Объяснить загрузку слоя и удаление тега | Deleted sha256:b70dd3c4c010… | Выполнено и проверено |
 | 2 | Docker | Первый контейнер | Повторная загрузка и запуск ls с автоматическим завершением | tm-lab-ubuntu | `docker run --rm ubuntu:24.04 ls /` | Найти bin, etc, usr, var | Команда завершилась успешно | Выполнено и проверено |
 | 3 | Docker | Жизненный цикл Nginx | Запуск, ps, Chrome, остановка и удаление | tm-lab-web | `docker run -d --name tm-lab-web -p 127.0.0.1:8081:80 nginx:alpine` | Открыть снимок nginx.png | Welcome to nginx!, stop и rm | Выполнено и проверено |
@@ -34,11 +34,11 @@
 | 3 | CI/CD | Первый проект | Сервер стартует и выводит порт | index.js | `npm.cmd start` | Показать лог | Task Manager запущен на порту 3000 | Выполнено и проверено |
 | 4 | CI/CD | Веб-сервер | Express раздаёт страницу и ассеты | src/app.js, public | `curl.exe http://localhost:3000/` | Открыть главную | Chrome и HTML 200 | Выполнено и проверено |
 | 5 | CI/CD | API | HTML, задачи, статистика, здоровье | src/app.js | `curl.exe http://localhost:3000/api/tasks` | Сравнить HTML и JSON | Тесты Supertest и smoke | Выполнено и проверено |
-| 6 | CI/CD | GitHub | README и 22 версии проверены | README.md | `git remote -v` | Получить реальный URL после push | Ссылка отсутствует | Требуется авторизация |
+| 6 | CI/CD | GitHub | Код и README доступны на GitHub | README.md | `git remote get-url origin` | Открыть вкладку Code | [GitHub](https://github.com/azim9009/devops-task-manager) | Выполнено и проверено |
 | 7 | CI/CD | Автотесты | Отдельные временные базы, проверки API и Chrome | tests | `npm.cmd test` | Открыть результат | 21 из 21 в main | Выполнено и проверено |
-| 8 | CI/CD | GitHub Actions | actionlint и локальные этапы прошли | .github/workflows/ci.yml | `git show 2370db4` | Показать verify и deploy | Нужен реальный запуск Actions | Реализовано, требуется проверка |
-| 9 | CI/CD | Анализ CI | Этапы разобраны локально | docs/05-cicd.md | `git push origin main` | Открыть Actions и журналы | Ссылки на прогон нет | Требуется авторизация |
-| 10 | CI/CD | Обработка ошибок | Изолированное неверное ожидание и исправление | lab/ci-error | `git log -2 lab/ci-error` | Сравнить результаты в docs/17-ci-error-demo.md | Локально 21/22 и 22/22, Actions не запущен | Реализовано, требуется проверка |
+| 8 | CI/CD | GitHub Actions | Проверены события push и pull_request | .github/workflows/ci.yml | `git push origin main` | Показать verify | Успешны [запуск №1](https://github.com/azim9009/devops-task-manager/actions/runs/50598281203) и [запуск №4](https://github.com/azim9009/devops-task-manager/actions/runs/50598396770) | Выполнено и проверено |
+| 9 | CI/CD | Анализ CI | Изменён README, все шаги разобраны | docs/evidence/github-actions.md | `git show d347bb5` | Показать время и статус шагов | [запуск №6](https://github.com/azim9009/devops-task-manager/actions/runs/50598530605) · verify 48 с | Выполнено и проверено |
+| 10 | CI/CD | Обработка ошибок | Ожидание 503 исправлено на 200 | lab/ci-error | `git log -2 lab/ci-error` | Сравнить npm test | [запуск №2](https://github.com/azim9009/devops-task-manager/actions/runs/50598296037) и [запуск №5](https://github.com/azim9009/devops-task-manager/actions/runs/50598472146) | Выполнено и проверено |
 | 11 | CI/CD | Подготовка | Переменные, сборка, production и тест деморежима на 3101 | render.yaml, .env.example | `node scripts/smoke.js http://127.0.0.1:3101` | Показать настройки и результаты проверки | HTML и все маршруты проверены локально | Выполнено и проверено |
 | 12 | CI/CD | Render | Подготовлен бесплатный Web Service, деморежим | render.yaml | `npm ci --include=dev && npm run build` | После подключения открыть URL и /health | Сервиса и ссылки нет | Требуется авторизация |
 | 13 | CI/CD | Полный цикл | После verify предусмотрены hook, проверка SHA и smoke | .github/workflows/ci.yml | `git push origin main` | Сравнить revision с коммитом | Облачная цепочка не запускалась | Реализовано, требуется проверка |

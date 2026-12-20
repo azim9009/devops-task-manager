@@ -81,7 +81,7 @@ curl.exe http://localhost:8082/
 docker compose -f docker-labs/compose/docker-compose.yml down
 ```
 
-## 05  После подключения внешних сервисов
+## 05  Работа с GitHub
 
 Отправку выполняйте только из копии с noreply. Перед push проверьте аккаунт, origin и адреса в истории. Подключение origin описано в главе 03.
 
@@ -89,10 +89,11 @@ docker compose -f docker-labs/compose/docker-compose.yml down
 Set-Location D:\DevOps-Project-Publish
 git remote -v
 git log -1 --format="%h %an %ae"
-git push -u origin main
-git push -u origin feature/export-json
+git ls-remote origin refs/heads/main
+git log -2 origin/lab/ci-error
+git diff origin/main...origin/feature/export-json
 git fetch origin
 git pull --ff-only origin main
 ```
 
-Для запуска демопроверки укажите реальный публичный URL после имени scripts/smoke.js. Подробности настройки и секретов в главе 11.
+Репозиторий — https://github.com/azim9009/devops-task-manager. В Actions сравните №2 и №5. В Pull requests откройте №1. Для запуска демопроверки укажите реальный публичный URL после имени scripts/smoke.js. Подробности настройки и секретов в главе 11.

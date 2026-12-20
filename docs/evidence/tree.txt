@@ -31,6 +31,7 @@ docs/18-publication.md
 docs/evidence/before.txt
 docs/evidence/conflict.txt
 docs/evidence/dark.png
+docs/evidence/github-actions.md
 docs/evidence/graph.txt
 docs/evidence/green.txt
 docs/evidence/home.png
